@@ -1,0 +1,133 @@
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+.app-root {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+
+  /* Gradient lives HERE, not on body */
+  background: #2e9cc7; /* fallback flat color if gradient fails to load */
+  background: linear-gradient(
+    45deg,
+    rgba(46, 156, 199, 1) 19%,
+    rgba(194, 33, 81, 1) 38%,
+    rgba(137, 116, 196, 1) 78%
+  );
+  background-attachment: fixed;
+}
+
+.app-root canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.nav-overlay {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.nav-btn {
+  pointer-events: auto;
+  padding: 12px 28px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #e8ecf5;
+  background: rgba(10, 13, 20, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.nav-btn:hover {
+  background: rgba(20, 25, 38, 0.75);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+}
+
+.nav-btn.active {
+  /*background: rgba(63, 110, 255, 0.25);*/
+  background: linear-gradient(45deg, rgba(46, 156, 199, 1) 19%, rgba(194, 33, 81, 1) 38%, 
+  rgba(137, 116, 196, 1) 78%);
+  border-color: rgba(120, 160, 255, 0.6);
+  color: #ffffff;
+  font-weight: 800;
+}
+
+/* Reopen indicator -- appears above the focal content (PC monitor / summary
+   panel) once the modal has been closed, so the user always has a way
+   back in without re-triggering the camera nav. */
+.reopen-indicator {
+  position: fixed;
+  top: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(46, 156, 199, 0.5);
+  background: rgba(10, 13, 20, 0.55);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  animation: reopen-indicator-float 0.4s ease-out;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.reopen-indicator:hover {
+  border-color: rgba(46, 156, 199, 0.9);
+  background: rgba(20, 25, 38, 0.75);
+}
+
+.reopen-indicator-pulse {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #2E9CC7;
+  box-shadow: 0 0 0 0 rgba(46, 156, 199, 0.7);
+  animation: reopen-indicator-pulse 1.8s infinite;
+}
+
+@keyframes reopen-indicator-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(46, 156, 199, 0.7); }
+  70%  { box-shadow: 0 0 0 10px rgba(46, 156, 199, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(46, 156, 199, 0); }
+}
+
+@keyframes reopen-indicator-float {
+  from { opacity: 0; transform: translateX(-50%) translateY(-8px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+@media (max-width: 600px) {
+  .reopen-indicator {
+    top: 14%;
+    font-size: 12px;
+    padding: 8px 16px;
+  }
+}

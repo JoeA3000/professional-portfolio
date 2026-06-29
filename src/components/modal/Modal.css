@@ -1,0 +1,157 @@
+/* Modal.css
+   ==========
+   - Header uses the same 45deg BMW M tri-color gradient as App.css's
+     .app-root background (#2E9CC7 -> #C22151 -> #8974C4).
+   - Content panel is a cool grey, echoing the garage's wall/sign panels.
+*/
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 7, 10, 0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  animation: modal-backdrop-in 0.25s ease-out;
+}
+
+@keyframes modal-backdrop-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.modal-panel {
+  width: min(900px, 92vw);
+  max-height: min(820px, 88vh);
+  display: flex;
+  flex-direction: column;
+  background: #2a2d38; /* cool grey content body */
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(137, 116, 196, 0.25);
+  animation: modal-panel-in 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes modal-panel-in {
+  from { opacity: 0; transform: scale(0.92) translateY(12px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 28px;
+  background: linear-gradient(
+    45deg,
+    rgba(46, 156, 199, 1) 19%,
+    rgba(194, 33, 81, 1) 38%,
+    rgba(137, 116, 196, 1) 78%
+  );
+}
+
+.modal-title {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.modal-close {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.25);
+  color: #ffffff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.modal-close:hover {
+  background: rgba(0, 0, 0, 0.45);
+  transform: scale(1.08);
+}
+
+.modal-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 28px;
+  color: #d8dae3;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* Shared glow-text utility.*/
+.modal-content .glow-text {
+  color: #2E9CC7;
+  text-shadow:
+    0 0 8px rgba(46, 156, 199, 0.8),
+    0 0 18px rgba(46, 156, 199, 0.5);
+  font-weight: 600;
+}
+
+.modal-content h3 {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 24px 0 10px;
+}
+
+.modal-content h3:first-child {
+  margin-top: 0;
+}
+
+.modal-content p, .modal-content li {
+  line-height: 1.6;
+  font-size: 14.5px;
+}
+
+/* PDF embed wrapper -- fills the available content area, keeps a subtle
+   frame so the document reads as "contained" rather than floating. */
+.pdf-embed-wrapper {
+  width: 100%;
+  height: 65vh;
+  min-height: 420px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #1a1c24;
+  border: 1px solid rgba(137, 116, 196, 0.3);
+}
+
+.pdf-embed-wrapper iframe,
+.pdf-embed-wrapper embed {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+@media (max-width: 600px) {
+  .modal-panel {
+    width: 100vw;
+    height: 100vh;
+    max-height: 100vh;
+    border-radius: 0;
+  }
+  .modal-header {
+    padding: 16px 18px;
+  }
+  .modal-content {
+    padding: 18px;
+  }
+  .pdf-embed-wrapper {
+    height: 55vh;
+  }
+}
